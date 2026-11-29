@@ -9,9 +9,6 @@
   # чтобы пакеты и allowUnfree были теми же, что в pkgsSet
   nixpkgs.pkgs = pkgsSet.stable;
 
-  boot.loader.systemd-boot.enable = true;
-  boot.loader.efi.canTouchEfiVariables = true;
-
   users.users.${username} = {
     isNormalUser = true;
     extraGroups = [ "wheel" "networkmanager" ];
