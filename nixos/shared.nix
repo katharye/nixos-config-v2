@@ -16,7 +16,7 @@ in
 
   hosts = [
     { hostname = "laptop"; hostStateVersion = "26.05"; }
-    { hostname = "homepc"; hostStateVersion = "26.05"; }
-    { hostname = "server"; hostStateVersion = "26.05"; }
+    #{ hostname = "homepc"; hostStateVersion = "26.05"; }
+    #{ hostname = "server"; hostStateVersion = "26.05"; }
   ];
 }

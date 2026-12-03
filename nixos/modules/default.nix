@@ -1,0 +1,23 @@
+{ ... }:
+{
+  imports = [
+    ./apps.nix
+    ./audio.nix
+    ./bluetooth.nix
+    ./bootloader.nix
+    ./coding.nix
+    ./common.nix
+    ./core.nix
+    ./desktop.nix
+    ./devops.nix
+    ./drivers.nix
+    ./flatpak.nix
+    ./fonts.nix
+    ./gaming.nix
+    ./larp.nix
+    ./network.nix
+    ./power.nix
+    ./user.nix
+    ./vm.nix
+  ];
+}
