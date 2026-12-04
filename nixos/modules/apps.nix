@@ -28,7 +28,7 @@ in
         mpv.packages       = [ p_u.mpv ];
         ayugram.packages   = [ p_u.ayugram-desktop ];
         localsend.packages = [ p_u.localsend ];
-        kitty.packages     = [ p_u.kitty ];
+        ghostty.packages     = [ p_u.ghostty ];
       };
     })
   ];

@@ -3,7 +3,7 @@
 {
   imports = [
     ./git.nix
-    ./kitty.nix
+    ./ghostty.nix
     ./zsh.nix
     ./scripts.nix
   ];
