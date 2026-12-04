@@ -19,7 +19,7 @@ in
       binutils
       typst
       lazygit
-      vscode
+      # vscode
     ];
     programs.direnv = {
       enable = true;
