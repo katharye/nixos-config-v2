@@ -2,7 +2,7 @@
   disko.devices = {
     disk = {
       my-disk = {
-        device = "/dev/nvme0n1";
+        device = "/dev/disk/by-id/ata-SAMSUNG_MZNTE512HMJH-000H1_S1EKNYAG913353"; #"/dev/nvme0n1";
         type = "disk";
         content = {
           type = "gpt";

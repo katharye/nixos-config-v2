@@ -1,7 +1,7 @@
 { ... }:
 {
   mySystem = {
-    apps.learnPackage.enable = true;
+    learnPackage.enable = true;
     bluetooth.enable = true;
     codingStuff.enable = true;
     desktop.enable = true;
