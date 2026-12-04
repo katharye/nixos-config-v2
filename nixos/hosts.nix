@@ -19,6 +19,9 @@ foldl' (configs: host:
       modules = [
         # system configuration
         ./hosts/${host.hostname}/configuration.nix
+        ./hosts/${host.hostname}/hardware-configuration.nix
+
+        ./modules
 
         # disko configuration
         inputs.disko.nixosModules.disko
