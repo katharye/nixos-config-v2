@@ -34,6 +34,11 @@ in
             compositor.name = "niri";
           };
         };
+        printing.config = {
+          services.printing.enable = true;
+          environment.systemPackages = [ pkgsSet.stable.cups-pk-helper ];
+          services.dbus.packages = [ pkgsSet.stable.cups-pk-helper ];
+        };
       };
     })
   ];

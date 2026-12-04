@@ -1,29 +1,30 @@
-{ config, lib, pkgsSet, ... }: 
-let 
-  inherit (lib) mkOption mkIf;
+{ mkGroup, pkgsSet, ... }:
+let
+  p = pkgsSet.unstable;
 in
 {
-  options.mySystem.codingStuff.enable = mkOption {
-    type = lib.types.bool;
-    default = false;
-    description = "Setting up software for programming";
-  };
+  imports = [
+    (mkGroup {
+      path = "mySystem.codingStuff";
+      description = "Software for programming";
+      default = false;
+      items = {
+        # компиляторы и сборка
+        cpp.packages = with p; [ gcc gnumake pkg-config binutils clang-tools ];
 
-  config = mkIf config.mySystem.codingStuff.enable {
-    environment.systemPackages = with pkgsSet.unstable; [
-      clang-tools
-      gcc
-      gnumake
-      python3
-      pkg-config
-      binutils
-      typst
-      lazygit
-      # vscode
-    ];
-    programs.direnv = {
-      enable = true;
-      nix-direnv.enable = true; 
-    };
-  };
+        python.packages = [ p.python3 ];
+
+        typst.packages = [ p.typst ];
+
+        git.packages = [ p.lazygit ];
+
+        direnv.config.programs.direnv = {
+          enable = true;
+          nix-direnv.enable = true;
+        };
+
+        vscode.packages = [ p.vscode ];
+      };
+    })
+  ];
 }

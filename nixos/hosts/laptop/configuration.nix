@@ -3,7 +3,11 @@
   mySystem = {
     learnPackage.enable = true;
     bluetooth.enable = true;
-    codingStuff.enable = true;
+
+    codingStuff = {
+      enable = true;
+      vscode.enable = false;   # включить после первой загрузки
+    };
     desktop.enable = true;
     devopsUtils.enable = true;
     drivers.amdDrivers.enable = true;
