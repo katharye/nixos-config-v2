@@ -18,7 +18,8 @@ in
     };
 
     modules = [
-      ../home-manager/profiles/${profile}/home.nix
+      ../home-manager/profiles/${profile}/home.nix      
+      ../home-manager/modules      
     ];
   };
 }

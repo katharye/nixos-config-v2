@@ -53,7 +53,6 @@ in
           };
         };
 
-        heroic.packages = [ u.heroic ];
         lutris.packages = [ u.lutris ];
 
         gamepadSupport = {

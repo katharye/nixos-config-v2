@@ -23,12 +23,6 @@ foldl' (configs: host:
         # disko configuration
         inputs.disko.nixosModules.disko
         ./hosts/${host.hostname}/disko.nix
-
-        # nix-flatpak
-        inputs.nix-flatpak.nixosModules.nix-flatpak
-
-        # dms plugin registry setup
-        inputs.dms-plugin-registry.nixosModules.default
       ];
     };
   }

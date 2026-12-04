@@ -5,7 +5,7 @@
   config = lib.mkIf config.mySystem.LARP {
     environment.systemPackages = with pkgsSet.unstable; [
       asciiquarium cava cmatrix peaclock pipes-rs
-      nudoku bastet cbonsai mapscii
+      nudoku bastet cbonsai mapscii fastfetch
     ];
   };
 }
