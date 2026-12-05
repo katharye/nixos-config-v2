@@ -17,7 +17,7 @@
     };
 
     dms = {
-      url = "github:duxlabs-dev/dux-shell/stable";
+      url = "github:duxlabs-dev/dux-shell";
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
