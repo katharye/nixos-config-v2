@@ -1,4 +1,9 @@
-{ inputs, ... }:
+# home-manager/profiles/katharye/dms.nix
+{ config, inputs, ... }:
+let
+  repo = "${config.home.homeDirectory}/nix/home-manager/profiles/katharye";
+  link = path: config.lib.file.mkOutOfStoreSymlink "${repo}/${path}";
+in
 {
   imports = [
     inputs.dms.homeModules.dank-material-shell
@@ -7,7 +12,7 @@
 
   programs.dank-material-shell = {
     enable = true;
-    systemd.enable = true;            # автозапуск, niri.enableSpawn не включать вместе с ним
+    systemd.enable = true;
 
     enableSystemMonitoring = true;
     enableVPN = true;
@@ -16,16 +21,16 @@
     enableCalendarEvents = true;
 
     niri = {
-      enableKeybinds = false;         # бинды в твоём binds.kdl
+      enableKeybinds = false;
       enableSpawn = false;
-      includes.enable = false;        # твой config.kdl сам подключает файлы dms/
+      includes.enable = false;
     };
-
-    # весь дамп настроек одним файлом; session намеренно не задаём,
-    # поэтому обои, светлая/тёмная тема и ночной режим остаются изменяемыми
-    settings = builtins.fromJSON (builtins.readFile ./dms/settings.json);
+    # settings и session не задаём: DMS пишет в файл сам
   };
 
-  xdg.configFile."niri/config.kdl".source = ./niri/config.kdl;
-  xdg.configFile."niri/dms/binds.kdl".source = ./niri/binds.kdl;
+  xdg.configFile = {
+    "dms/settings.json".source = link "dms/settings.json";
+    "niri/config.kdl".source = link "niri/config.kdl";
+    "niri/dms/binds.kdl".source = link "niri/binds.kdl";
+  };
 }
