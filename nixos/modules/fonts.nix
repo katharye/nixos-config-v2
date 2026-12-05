@@ -16,6 +16,9 @@
       nerd-fonts.symbols-only
       corefonts
       vista-fonts
+
+      # шрифты DMS
+      (google-fonts.override { fonts = [ "GoogleSansFlex" "GochiHand" ]; })
     ];
   };
 }
