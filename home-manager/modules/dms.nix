@@ -1,4 +1,3 @@
-# home-manager/profiles/katharye/dms.nix
 { config, inputs, ... }:
 let
   repo = "${config.home.homeDirectory}/nix/home-manager/profiles/katharye";
@@ -7,7 +6,6 @@ in
 {
   imports = [
     inputs.dms.homeModules.dank-material-shell
-    inputs.dms.homeModules.niri
   ];
 
   programs.dank-material-shell = {
@@ -19,13 +17,6 @@ in
     enableDynamicTheming = true;
     enableAudioWavelength = true;
     enableCalendarEvents = true;
-
-    niri = {
-      enableKeybinds = false;
-      enableSpawn = false;
-      includes.enable = false;
-    };
-    # settings и session не задаём: DMS пишет в файл сам
   };
 
   xdg.configFile = {
