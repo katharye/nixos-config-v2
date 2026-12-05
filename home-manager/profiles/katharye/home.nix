@@ -8,4 +8,7 @@
   };
 
   programs.home-manager.enable = true;
+
+  xdg.configFile."niri/config.kdl".source = ./niri/config.kdl;
+  xdg.configFile."niri/dms/binds.kdl".source = ./niri/binds.kdl;
 }
