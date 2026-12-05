@@ -19,10 +19,19 @@ in
             compositor.name = "niri";
           };
         };
+        
         printing.config = {
           services.printing.enable = true;
           environment.systemPackages = [ pkgsSet.stable.cups-pk-helper ];
           services.dbus.packages = [ pkgsSet.stable.cups-pk-helper ];
+        };
+        
+        qt.config = {
+          environment.systemPackages = with p; [
+            kdePackages.qt6ct
+            libsForQt5.qt5ct
+          ];
+          environment.sessionVariables.QT_QPA_PLATFORMTHEME = "qt6ct";
         };
       };
     })
