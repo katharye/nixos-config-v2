@@ -1,4 +1,4 @@
-{ inputs, lib, mkGroup, pkgsSet, username, ... }:
+{ inputs, lib, pkgs, mkGroup, pkgsSet, username, ... }:
 let
   s = pkgsSet.stable;
   u = pkgsSet.unstable;
@@ -117,7 +117,7 @@ in
         };
 
         steamAchievementManager.packages = [
-          inputs.steam-achievement-manager.packages.${pkgsSet.stdenv.hostPlatform.system}.default
+          inputs.steam-achievement-manager.packages.${pkgs.stdenv.hostPlatform.system}.default
         ];
       };
     })
