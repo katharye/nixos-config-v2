@@ -33,7 +33,11 @@
       shell-integration-features = "cursor,sudo,title";
 
       keybind = [
-        "ctrl+t=new_tab"
+        "ctrl+key_t=new_tab"
+        "ctrl+shift+key_c=copy_to_clipboard"
+        "ctrl+shift+key_v=paste_from_clipboard"
+        "ctrl+shift+key_w=close_surface"
+        "ctrl+shift+key_n=new_window"
         "ctrl+plus=increase_font_size:1"
         "ctrl+minus=decrease_font_size:1"
         "ctrl+zero=reset_font_size"
