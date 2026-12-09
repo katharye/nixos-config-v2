@@ -13,7 +13,7 @@ in
     
     extraSpecialArgs = {
       inherit inputs;
-      inherit (shared) homeStateVersion pkgsSet username;
+      inherit (shared) homeStateVersion pkgsSet mkWebApp username;
       inherit profile;
     };
 
