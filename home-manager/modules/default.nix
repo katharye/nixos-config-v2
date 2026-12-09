@@ -3,9 +3,13 @@
 {
   imports = [
     ./dms.nix
-    ./git.nix
+    ./dsh.nix
     ./ghostty.nix
-    ./zsh.nix
+    ./git.nix
+    ./nextcloud.nix
     ./scripts.nix
+    ./webapps.nix
+    ./zen.nix
+    ./zsh.nix
   ];
 }

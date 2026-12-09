@@ -1,6 +1,9 @@
-{ config, mkGroup, pkgsSet, ... }:
+{ config, mkGroup, pkgsSet, username, ... }:
 let
   p = pkgsSet.stable;
+  u = pkgsSet.unstable;
+  
+  repo = "/home/${username}/nix/home-manager/profiles/katharye";
 in
 {
   imports = [
@@ -31,6 +34,16 @@ in
             open = false;
             package = config.boot.kernelPackages.nvidiaPackages.legacy_580;
           };
+        };
+
+        gpuSettings.config = {
+          services.lact = {
+            enable = true;
+            package = u.lact;
+          };
+          hardware.amdgpu.overdrive.enable = true;
+
+          environment.etc."lact/config.yaml".source = lib.mkForce "${repo}/lact/config.yaml";
         };
       };
     })

@@ -1,5 +1,6 @@
 { lib, mkGroup, pkgsSet, username, ... }:
 let
+  s = pkgsSet.stable;
   u = pkgsSet.unstable;
 
   # правило доступа к hidraw: по USB и по Bluetooth, через uaccess (доступ получает пользователь за сессией)
@@ -50,6 +51,18 @@ in
             enable = true;
             package = u.steam;
             remotePlay.openFirewall = true;
+
+            gamescopeSession = {
+              enable = true;
+              args = [
+                "--rt"
+                "--adaptive-sync"
+                "-W" "1920" "-H" "1080" "-r" "60"  # разрешение и частота
+                # "--hdr-enabled"                  # если монитор и драйвер умеют HDR
+              ];
+              # env = { };
+              # steamArgs = [ ]; 
+            };
           };
         };
 
@@ -97,6 +110,15 @@ in
           mySystem.flatpak.enable = true;
           services.flatpak.packages = [ "com.vysp3r.ProtonPlus" ];
         };
+
+        gamescope.config.programs.gamescope = {
+          enable = true;
+          capSysNice = true;  # даёт gamescope приоритет реального времени (--rt)
+        };
+
+        steamAchievementManager.packages = [
+          inputs.steam-achievement-manager.packages.${pkgs.stdenv.hostPlatform.system}.default
+        ];
       };
     })
   ];

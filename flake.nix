@@ -23,6 +23,26 @@
 
     nix-flatpak.url = "github:gmodena/nix-flatpak/?ref=latest";
 
+    dsh-nix = {
+      url = "github:Samuka007/dsh-nix";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+
+    steam-achievement-manager = {
+      url = "github:mbwilding/steam-achievement-manager";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+
+    zen-browser = {
+      url = "github:0xc000022070/zen-browser-flake";
+      inputs.nixpkgs.follows = "nixpkgs";
+      home-manager.follows = "home-manager";
+    };
+
+    helium-flake = {
+      url = "github:oxcl/nix-flake-helium-browser";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
   };
 
   outputs = { self, nixpkgs, home-manager, ... }@inputs:

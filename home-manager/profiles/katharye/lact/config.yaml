@@ -1,0 +1,26 @@
+version: 7
+daemon:
+  log_level: info
+  admin_group: wheel
+  disable_clocks_cleanup: false
+apply_settings_timer: 5
+gpus:
+  1002:73BF-148C:2406-0000:03:00.0:
+    fan_control_enabled: true
+    fan_control_settings:
+      mode: curve
+      static_speed: 0.5
+      temperature_key: junction
+      interval_ms: 500
+      curve:
+        40: 0.0
+        55: 0.3
+        65: 0.45
+        75: 0.65
+        85: 0.85
+        95: 1.0
+      spindown_delay_ms: 5000
+      change_threshold: 2
+    performance_level: auto
+current_profile: null
+auto_switch_profiles: false

@@ -23,7 +23,7 @@ in
           nix-direnv.enable = true;
         };
 
-        vscode.packages = [ p.vscode ];
+        vscode.packages = [ p.vscodium ];
       };
     })
   ];
