@@ -3,14 +3,15 @@ inputs:
 let
   system = "x86_64-linux";
   lib = inputs.nixpkgs.lib;
+  pkgsSet  = import ./pkgsSetup.nix { inherit inputs system; };
+
 in
 {
-  inherit system;
+  inherit system pkgsSet;
   homeStateVersion = "26.05";
 
   username = "katharye";
 
-  pkgsSet  = import ./pkgsSetup.nix { inherit inputs system; };
   mkGroup  = import ./lib/mkGroup.nix lib;
   mkWebApp = import ./lib/mkWebApp.nix { pkgs = pkgsSet; inherit lib; };
 
