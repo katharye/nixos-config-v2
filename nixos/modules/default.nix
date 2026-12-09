@@ -15,6 +15,7 @@
     ./fonts.nix
     ./gaming.nix
     ./larp.nix
+    ./maintenance.nix
     ./network.nix
     ./power.nix
     ./user.nix
