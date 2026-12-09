@@ -1,4 +1,4 @@
-{ config, mkGroup, pkgsSet, username, ... }:
+{ config, mkGroup, pkgsSet, username, lib, ... }:
 let
   p = pkgsSet.stable;
   u = pkgsSet.unstable;
