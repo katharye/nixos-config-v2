@@ -117,7 +117,7 @@ in
         };
 
         steamAchievementManager.packages = [
-          inputs.steam-achievement-manager.packages.${pkgs.stdenv.hostPlatform.system}.default
+          inputs.steam-achievement-manager.packages.${pkgsSet.stdenv.hostPlatform.system}.default
         ];
       };
     })
