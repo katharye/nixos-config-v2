@@ -55,8 +55,6 @@ in
             gamescopeSession = {
               enable = true;
               args = [
-                "--rt"
-                "--adaptive-sync"
                 "-W" "1920" "-H" "1080" "-r" "60"  # разрешение и частота
                 # "--hdr-enabled"                  # если монитор и драйвер умеют HDR
               ];
@@ -113,7 +111,7 @@ in
 
         gamescope.config.programs.gamescope = {
           enable = true;
-          capSysNice = true;  # даёт gamescope приоритет реального времени (--rt)
+          capSysNice = false;
         };
 
         steamAchievementManager.packages = [
