@@ -6,7 +6,7 @@
       name = "School 21";
       url = "https://platform.21-school.ru";
       icon = {
-        domain = "platform.21-school.ru";
+        domain = "21-school.ru";
         #hash = 
       };
     };
@@ -15,7 +15,7 @@
       name = "ГУАП ЛК (SUAI LK)";
       url = "https://pro.guap.ru";
       icon = {
-        domain = "pro.guap.ru";
+        domain = "guap.ru";
         #hash = 
       };
     };
