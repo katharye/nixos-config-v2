@@ -7,16 +7,16 @@
       url = "https://platform.21-school.ru";
       icon = {
         domain = "21-school.ru";
-        #hash = 
+        hash = "sha256-6dtk883OrI7F8HTsoUtYE4NzG8//s8jSkRKMgjcjKDg=";
       };
     };
 
     guap = mkWebApp {
       name = "ГУАП ЛК (SUAI LK)";
-      url = "https://pro.guap.ru";
+      url = "https://pro.guap.ru/inside/profile";
       icon = {
-        domain = "guap.ru";
-        #hash = 
+        domain = "pro.guap.ru";
+        hash = "sha256-HwpBmtTu3P5ESrD329DeOjd2hHehDNouxBAk3M6bKJw=";
       };
     };
 
@@ -25,7 +25,7 @@
       url = "https://search.nixos.org";
       icon = {
         domain = "search.nixos.org";
-        #hash =
+        hash = "sha256-CLhbbXCvvqAjLDGE9o+/I1YslEsxyvfj1fAOz8nMQQM=";
       };
     };
   };
