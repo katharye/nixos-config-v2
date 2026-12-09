@@ -13,7 +13,7 @@ in
   username = "katharye";
 
   mkGroup  = import ./lib/mkGroup.nix lib;
-  mkWebApp = import ./lib/mkWebApp.nix { pkgs = pkgsSet; inherit lib; };
+  mkWebApp = import ./lib/mkWebApp.nix { pkgs = pkgsSet.stable; inherit lib; };
 
 
   hosts = [
