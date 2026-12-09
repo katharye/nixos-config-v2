@@ -1,4 +1,4 @@
-{ pkgsSet, mkGroup, inputs ...}:
+{ pkgsSet, mkGroup, inputs, ...}:
 let
   p_s = pkgsSet.stable;
   p_u = pkgsSet.unstable;
