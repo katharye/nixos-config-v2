@@ -38,6 +38,9 @@
       inputs.nixpkgs.follows = "nixpkgs";
       inputs.home-manager.follows = "home-manager";
     };
+
+    cachyos.url = "github:xddxdd/nix-cachyos-kernel";
+    cachyNixpkgs.follows = "cachyos/nixpkgs";
   };
 
   outputs = { self, nixpkgs, home-manager, ... }@inputs:

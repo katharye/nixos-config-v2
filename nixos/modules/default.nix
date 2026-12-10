@@ -5,6 +5,7 @@
     ./audio.nix
     ./bluetooth.nix
     ./bootloader.nix
+    ./cachyos-kernel.nix
     ./coding.nix
     ./common.nix
     ./core.nix

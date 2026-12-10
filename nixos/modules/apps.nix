@@ -35,7 +35,7 @@ in
           config.services.gvfs.enable = true;
           packages = [ p_s.nautilus ];
         };
-        fileRoller.programs  = [ p_s.fileRoller ];  
+        fileRoller.packages  = [ p_s.file-roller ];  
       };
     })
 
@@ -47,9 +47,9 @@ in
       items = {
         browsers.packages = [ p_u.chromium ];
         ayugram.packages     = [ p_u.ayugram-desktop ];
-        qbittorrent.programs = [ p_u.qbittorrent ];
-        thunderbird.programs = [ p_u.thunderbird ];
-        bitwarden.programs   = [ p_s.bitwarden-desktop ];
+        qbittorrent.packages = [ p_u.qbittorrent ];
+        thunderbird.packages = [ p_u.thunderbird ];
+        bitwarden.packages   = [ p_s.bitwarden-desktop ];
       };
     })   
 

@@ -19,6 +19,7 @@
 
     gaming = {
       enable = true;
+      eac.enable = false;
       sunshine.enable = false;
       vencord.enable = false;
     };

@@ -40,6 +40,9 @@ let
 in
 {
   imports = [
+    inputs.cachyos.nixosModules.cachyos-eac
+    inputs.cachyos.nixosModules.epic-eac
+
     (mkGroup {
       path = "mySystem.gaming";
       description = "Utils for gaming";
@@ -72,10 +75,11 @@ in
             boot.kernelModules = [ "uinput" "hid_nintendo" ];
             boot.kernelParams = [ "usbhid.quirks=0x057e:0x2009:0x80000000" ];  # Switch Pro Controller
             hardware.steam-hardware.enable = true;
-            hardware.xpadneo.enable = true;
             services.udev.extraRules = gamepadUdev;
           };
         };
+        
+        xpadneo.config.hardware.xpadneo.enable = true;
 
         vencord.packages = [
           (u.discord.override { withOpenASAR = true; withVencord = true; })
@@ -117,6 +121,20 @@ in
         steamAchievementManager.packages = [
           inputs.steam-achievement-manager.packages.${pkgs.stdenv.hostPlatform.system}.default
         ];
+
+        eac.config = {
+          nixpkgs.overlays = [ inputs.cachyos.overlays.pinned ];
+
+          # подписанный загрузчик в основной системе
+          cachyos-eac.enableBootloader = true;
+
+          # EAC-ядро и сервис только в отдельной записи меню
+          specialisation.eac-gaming.configuration = {
+            cachyos-eac.enable = true;
+            services.epic-eac.enable = true;
+            hardware.xpadneo.enable = lib.mkForce false;  # внешние модули ядра EAC не терпит
+          };
+        };
       };
     })
   ];

@@ -1,8 +1,8 @@
-{ inputs, system }:
+{ inputs, system, stableInput ? "nixpkgs" }:
 
 let
   config = { allowUnfree = true; };
-  pkgs-stable   = import inputs.nixpkgs          { inherit system config; };
+  pkgs-stable   = import inputs.${stableInput}   { inherit system config; };
   pkgs-unstable = import inputs.nixpkgs-unstable { inherit system config; };
 in
 {

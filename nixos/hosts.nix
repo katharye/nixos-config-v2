@@ -1,32 +1,42 @@
 inputs: shared: 
 
-let 
-  inherit (inputs.nixpkgs.lib) nixosSystem foldl';
+let
+  mkHost = host:
+    let
+      nixpkgsInput = host.nixpkgs or "nixpkgs";
+    in
+    {
+      name = host.hostname;
+      value = inputs.${nixpkgsInput}.lib.nixosSystem {
+        
+        inherit (shared) system;
+        
+        specialArgs = {
+          inherit inputs;
+          inherit (host) hostStateVersion hostname;
+          inherit (shared) username mkGroup;
+
+          pkgsSet = import ./pkgsSetup.nix {
+            inherit inputs;
+            inherit (shared) system;
+            stableInput = nixpkgsInput;
+          };
+
+        };
+
+        modules = [
+          # system configuration
+          ./hosts/${host.hostname}/configuration.nix
+          ./hosts/${host.hostname}/hardware-configuration.nix
+
+          ./modules
+
+          # disko configuration
+          inputs.disko.nixosModules.disko
+          ./hosts/${host.hostname}/disko.nix
+        ];
+      };
+    };
 in
 
-foldl' (configs: host: 
-  configs // {
-    "${host.hostname}" = nixosSystem {
-      
-      inherit (shared) system;
-      
-      specialArgs = {
-        inherit inputs;
-        inherit (host) hostStateVersion hostname;
-        inherit (shared) username pkgsSet mkGroup;
-      };
-
-      modules = [
-        # system configuration
-        ./hosts/${host.hostname}/configuration.nix
-        ./hosts/${host.hostname}/hardware-configuration.nix
-
-        ./modules
-
-        # disko configuration
-        inputs.disko.nixosModules.disko
-        ./hosts/${host.hostname}/disko.nix
-      ];
-    };
-  }
-) {} shared.hosts
+builtins.listToAttrs (map mkHost shared.hosts)
