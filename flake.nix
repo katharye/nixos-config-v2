@@ -3,11 +3,12 @@
 
   inputs = {
     
-    nixpkgs-unstable.url = "github:nixos/nixpkgs/nixos-unstable";
-    nixpkgs.url          = "github:nixos/nixpkgs/nixos-26.05";
+    cachyos.url = "github:xddxdd/nix-cachyos-kernel";
+    nixpkgs-unstable.follows = "cachyos/nixpkgs";
+    nixpkgs.follows = "cachyos/nixpkgs";
 
     home-manager = {
-      url = "github:nix-community/home-manager/release-26.05";
+      url = "github:nix-community/home-manager";
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
@@ -39,7 +40,6 @@
       inputs.home-manager.follows = "home-manager";
     };
 
-    cachyos.url = "github:xddxdd/nix-cachyos-kernel";
   };
 
   outputs = { self, nixpkgs, home-manager, ... }@inputs:
