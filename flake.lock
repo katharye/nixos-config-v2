@@ -290,10 +290,6 @@
     },
     "root": {
       "inputs": {
-        "cachyNixpkgs": [
-          "cachyos",
-          "nixpkgs"
-        ],
         "cachyos": "cachyos",
         "disko": "disko",
         "dms": "dms",
