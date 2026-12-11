@@ -18,6 +18,7 @@
     drivers = {
       amdDrivers.enable  = true;
       gpuSettings.enable = true;
+      common.enable      = true;
     };
     fonts.enable = true;
     flatpak.enable = true;
