@@ -6,6 +6,8 @@
     creativePackage.enable   = true;
     universityPackage.enable = true;
 
+    defaultPackage.obsidian.enable = false;
+
     bootloader.systemdBoot.enable = true;
     bluetooth.enable = false;
 
