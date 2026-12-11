@@ -45,6 +45,10 @@ in
 
           environment.etc."lact/config.yaml".source = lib.mkForce "${repo}/lact/config.yaml";
         };
+        common.config = {
+          hardware.enableRedistributableFirmware = true;
+          hardware.graphics.enable = true;
+        };
       };
     })
   ];
