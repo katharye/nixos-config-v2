@@ -488,11 +488,24 @@
           "launcherLogoSizeOffset": 0,
           "launcherLogoColorOverride": "primary"
         },
-        "workspaceSwitcher",
+        {
+          "id": "workspaceSwitcher",
+          "enabled": true,
+          "workspaceIndicatorStyle": "expressive",
+          "workspaceIndicatorCompact": false,
+          "workspaceIndicatorRoundness": -1,
+          "showWorkspaceIndex": false,
+          "showWorkspaceName": false,
+          "showWorkspaceApps": false,
+          "showOccupiedWorkspacesOnly": false,
+          "showSpecialWorkspaces": false,
+          "showWorkspacePadding": false,
+          "workspacePaddingCount": 2
+        },
         {
           "id": "focusedWindow",
           "enabled": true,
-          "focusedWindowShowWindowTitle": true,
+          "focusedWindowShowWindowTitle": false,
           "focusedWindowShowIcon": true,
           "focusedWindowSize": 0
         },
