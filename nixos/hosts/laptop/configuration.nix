@@ -13,7 +13,10 @@
   
     desktop.enable = true;
     devopsUtils.enable = true;
-    drivers.amdDrivers.enable = true;
+    drivers = {
+      amdDrivers.enable = true;
+      common.enable     = true;
+    };
     fonts.enable = true;
     flatpak.enable = true;
 
